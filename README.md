@@ -4,6 +4,10 @@ A PowerShell script and a small C# helper that give a Windows PC its disk space 
 
 Started Thu 29 Oct 2026 as a private tool. This public copy was cleaned up and published, with a fresh history, on Wed 23 Dec 2026.
 
+![The disk test on GitHub's Windows machine: a compaction is stopped early three times and no data changes, then a full one shrinks the file from 508 to 172 MiB, again with no data changed.](docs/demo.svg)
+
+The text is the real output of `vhd_selftest.ps1` in this repository's CI run on Windows, on a scratch disk.
+
 ## Requirements
 
 - Windows with a WSL 2 distro, registered for the Windows user who runs the script.
