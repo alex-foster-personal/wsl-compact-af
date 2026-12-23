@@ -1,0 +1,21 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell  # Windows PowerShell 5.1
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Parse, lookup and argument tests
+        run: .\tests\test_compact.ps1
+      - name: Early stop keeps the data (scratch VHDX)
+        run: .\vhd_selftest.ps1 -Dir $env:RUNNER_TEMP -Mib 512 -StopAfterS '0,1'
